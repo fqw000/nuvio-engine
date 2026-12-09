@@ -17,6 +17,11 @@ set(OPENSSL_SSL_LIBRARY "${NUVIO_OPENSSL_ROOT}/lib/libssl.a" CACHE FILEPATH "" F
 set(OPENSSL_CRYPTO_LIBRARY "${NUVIO_OPENSSL_ROOT}/lib/libcrypto.a" CACHE FILEPATH "" FORCE)
 set(OPENSSL_USE_STATIC_LIBS TRUE CACHE BOOL "" FORCE)
 
+# FindOpenSSL reads static link dependencies from pkg-config. Point it at the
+# OpenSSL built for this ABI so the host's openssl.pc (e.g. Ubuntu's zstd +
+# jitterentropy entries) cannot leak into the cross-compiled link line.
+set(ENV{PKG_CONFIG_PATH} "${NUVIO_OPENSSL_ROOT}/lib/pkgconfig")
+
 add_subdirectory("${NUVIO_ENGINE_ROOT}" "${CMAKE_CURRENT_BINARY_DIR}/nuvio-engine-core")
 
 target_sources(nuvio_engine PRIVATE jni_bridge.cpp)

@@ -142,7 +142,7 @@ for index in "${!abis[@]}"; do
         cd "$build_directory"
         perl "$source_root/Configure" \
             "$target" \
-            -D__ANDROID_API__=24 \
+            -D__ANDROID_API__=23 \
             --prefix="$runtime_prefix" \
             --openssldir="$runtime_prefix/ssl" \
             --libdir=lib \
@@ -156,6 +156,7 @@ for index in "${!abis[@]}"; do
             no-comp \
             no-zlib \
             no-zstd \
+            no-jitter \
             -Wno-macro-redefined
         make -s -j"$jobs" build_sw
         make -s install_sw DESTDIR="$build_directory/stage"
